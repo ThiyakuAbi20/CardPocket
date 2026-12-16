@@ -1,0 +1,38 @@
+# PRODUCTION: every connection setting comes from environment variables (no defaults),
+# so the app refuses to start if one is missing. Never put real values in this file.
+#   DB_URL       e.g. jdbc:mysql://db-host:3306/card_pocket?useSSL=true&serverTimezone=UTC
+#   DB_USERNAME
+#   DB_PASSWORD
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 30000
+  jpa:
+    show-sql: false
+  flyway:
+    # Never wipe a production database.
+    clean-disabled: true
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+logging:
+  level:
+    root: WARN
+    com.cardpocket: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

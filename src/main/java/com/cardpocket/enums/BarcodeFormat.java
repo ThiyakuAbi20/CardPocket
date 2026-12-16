@@ -1,6 +1,6 @@
-package com.cardpocket.card;
+package com.cardpocket.enums;
 
-/** Barcode symbologies the mobile app can render. Keep in sync with mobile/lib/models/loyalty_card.dart. */
+/** Barcode symbologies the mobile app can render. Keep in sync with mobile/lib/models/barcode_format.dart. */
 public enum BarcodeFormat {
     QR_CODE,
     CODE_128,
